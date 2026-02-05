@@ -1,26 +1,310 @@
 @import "tailwindcss";
 
+/* ============================================
+   HOUND AROUND RESORT - Design System
+   "Resort Vibes" - Elevated & Warm
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors */
+  --color-cream: #FAF7F2;
+  --color-terracotta: #C4704B;
+  --color-terracotta-dark: #b3613e;
+  --color-forest: #2D4A3E;
+
+  /* Secondary Colors */
+  --color-sage: #A8B5A0;
+  --color-sand: #E8DED1;
+  --color-charcoal: #3D3D3D;
+  --color-white: #FFFFFF;
+
+  /* Accent Colors */
+  --color-gold: #D4A853;
+  --color-rose: #D4A5A5;
+  --color-terracotta-light: #E8C4B4;
+
+  /* Semantic Colors */
+  --color-background: var(--color-cream);
+  --color-surface: var(--color-white);
+  --color-text-primary: var(--color-charcoal);
+  --color-text-heading: var(--color-forest);
+  --color-accent: var(--color-terracotta);
+
+  /* Typography Scale - 1.250 ratio (Major Third) */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
+  --text-7xl: 4.5rem;      /* 72px */
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;      /* 4px */
+  --space-2: 0.5rem;       /* 8px */
+  --space-3: 0.75rem;      /* 12px */
+  --space-4: 1rem;         /* 16px */
+  --space-5: 1.5rem;       /* 24px */
+  --space-6: 2rem;         /* 32px */
+  --space-8: 3rem;         /* 48px */
+  --space-10: 4rem;        /* 64px */
+  --space-12: 5rem;        /* 80px */
+  --space-16: 6rem;        /* 96px */
+  --space-20: 8rem;        /* 128px */
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows - tinted with forest green for warmth */
+  --shadow-sm: 0 1px 2px rgba(45, 74, 62, 0.04);
+  --shadow-md: 0 4px 8px rgba(45, 74, 62, 0.06);
+  --shadow-lg: 0 8px 24px rgba(45, 74, 62, 0.08);
+  --shadow-xl: 0 16px 48px rgba(45, 74, 62, 0.1);
+  --shadow-glow: 0 8px 32px rgba(196, 112, 75, 0.15);
+
+  /* Container Widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
 }
 
+/* Tailwind CSS 4 Theme Extension */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-cream: var(--color-cream);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-dark: var(--color-terracotta-dark);
+  --color-terracotta-light: var(--color-terracotta-light);
+  --color-forest: var(--color-forest);
+  --color-sage: var(--color-sage);
+  --color-sand: var(--color-sand);
+  --color-charcoal: var(--color-charcoal);
+  --color-gold: var(--color-gold);
+  --color-rose: var(--color-rose);
+
+  /* Fonts */
+  --font-heading: var(--font-fraunces);
+  --font-body: var(--font-plus-jakarta);
+
+  /* Border Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   Base Styles
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Typography Base Classes
+   ============================================ */
+
+.headline-hero {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2.5rem, 5vw + 1rem, var(--text-6xl));
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
+}
+
+.headline-section {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.875rem, 3vw + 0.5rem, var(--text-4xl));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text-heading);
+}
+
+.headline-card {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-heading);
+}
+
+.body-large {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.label {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+/* ============================================
+   Button Styles
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-terracotta-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-forest);
+  border: 2px solid var(--color-forest);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-terracotta);
+  border: none;
+  padding: 0.875rem 0;
+}
+
+.btn-ghost:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ============================================
+   Card Styles
+   ============================================ */
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   Form Elements
+   ============================================ */
+
+.input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: var(--text-base);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px rgba(196, 112, 75, 0.1);
+}
+
+.input::placeholder {
+  color: var(--color-sage);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+.section {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+/* Image treatment */
+.image-standard {
+  border-radius: var(--radius-2xl);
+  filter: saturate(0.95) contrast(1.02);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--color-terracotta-light);
+  color: var(--color-forest);
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
 }
